@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the pure spin-$1$ state in Eq. (15), suppress the common phase $e^{i\\varphi_y}$. In the $S_z$ eigenbasis ordered by $m=1,0,-1$, the amplitudes are $\\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i\\varphi_x}$, $\\cos\\theta_\\alpha$, and $\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i\\varphi_z}$. The polarization-angle density in Proposition 2 is\n\n$$\n\\rho_1(\\phi)=\\frac{1}{2\\pi}\\left|\n   \\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i(\\varphi_x+2\\phi)}\n   +\\cos\\theta_\\alpha\\,e^{i\\phi}\n   +\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i(\\varphi_z-2\\phi)}\n\\right|^2.\n$$",
+      "id": "state_and_density",
+      "lean_fragment": "noncomputable def GeigerKedemSpinOne.density\n    (thetaAlpha thetaBeta phaseX phaseZ phi : ℝ) : ℝ :=\n  Complex.normSq\n    (((Real.sin thetaAlpha * Real.cos thetaBeta : ℝ) : ℂ) *\n        Complex.exp\n          (((phaseX + 2 * phi : ℝ) : ℂ) * Complex.I) +\n      (Real.cos thetaAlpha : ℂ) *\n        Complex.exp ((phi : ℂ) * Complex.I) +\n      ((Real.sin thetaAlpha * Real.sin thetaBeta : ℝ) : ℂ) *\n        Complex.exp\n          (((phaseZ - 2 * phi : ℝ) : ℂ) * Complex.I)) /\n    (2 * Real.pi)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $H(p)=-p\\ln p-(1-p)\\ln(1-p)$, the spin entropy in Eq. (17) is\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$",
+      "id": "polarization_entropy",
+      "lean_fragment": "noncomputable def GeigerKedemSpinOne.spinEntropy\n    (thetaAlpha thetaBeta phaseX phaseZ : ℝ) : ℝ :=\n  -(∫ phi in (0 : ℝ)..(2 * Real.pi),\n      GeigerKedemSpinOne.density thetaAlpha thetaBeta phaseX phaseZ phi *\n        Real.log\n          (GeigerKedemSpinOne.density thetaAlpha thetaBeta phaseX phaseZ phi)) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $H(p)=-p\\ln p-(1-p)\\ln(1-p)$, the spin entropy in Eq. (17) is\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$",
+      "id": "fixed_axis_entropy",
+      "lean_fragment": "    Real.binEntropy (Real.cos thetaAlpha ^ 2) +\n    Real.sin thetaAlpha ^ 2 *\n      Real.binEntropy (Real.cos thetaBeta ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ and every $\\varphi_x,\\varphi_z\\in[0,2\\pi)$, does Eq. (17) equal its zero-phase specialization in Eq. (18)? Equivalently, does the following equality always hold?",
+      "id": "universal_parameter_ranges",
+      "lean_fragment": "  ∀ thetaAlpha thetaBeta phaseX phaseZ : ℝ,\n    thetaAlpha ∈ Set.Icc 0 (Real.pi / 2) →\n    thetaBeta ∈ Set.Icc 0 (Real.pi / 2) →\n    phaseX ∈ Set.Ico 0 (2 * Real.pi) →\n    phaseZ ∈ Set.Ico 0 (2 * Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ and every $\\varphi_x,\\varphi_z\\in[0,2\\pi)$, does Eq. (17) equal its zero-phase specialization in Eq. (18)? Equivalently, does the following equality always hold?\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)\n= S_1(\\theta_\\alpha,\\theta_\\beta,0,0).\n$$",
+      "id": "zero_phase_equality",
+      "lean_fragment": "    GeigerKedemSpinOne.spinEntropy thetaAlpha thetaBeta phaseX phaseZ =\n      GeigerKedemSpinOne.spinEntropy thetaAlpha thetaBeta 0 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states that the spin-1 entropy always equals its value at zero relative phases, with the source density and four parameter ranges explicit.",
+      "credit": "Davi Geiger and Zvi M. Kedem give the entropy formula in Proposition 2 and propose phase independence in Conjecture 1. TrureTuring supplies the pinned formal refutation.",
+      "motivation": "The fixed-axis spin probabilities determine the Shannon term. The conjecture asks whether they also determine the full spin entropy of a pure spin-1 state.",
+      "statement": "For the pure spin-$1$ state in Eq. (15), suppress the common phase $e^{i\\varphi_y}$. In the $S_z$ eigenbasis ordered by $m=1,0,-1$, the amplitudes are $\\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i\\varphi_x}$, $\\cos\\theta_\\alpha$, and $\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i\\varphi_z}$. The polarization-angle density in Proposition 2 is\n\n$$\n\\rho_1(\\phi)=\\frac{1}{2\\pi}\\left|\n   \\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i(\\varphi_x+2\\phi)}\n   +\\cos\\theta_\\alpha\\,e^{i\\phi}\n   +\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i(\\varphi_z-2\\phi)}\n\\right|^2.\n$$\n\nWith $H(p)=-p\\ln p-(1-p)\\ln(1-p)$, the spin entropy in Eq. (17) is\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$\n\nFor every $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ and every $\\varphi_x,\\varphi_z\\in[0,2\\pi)$, does Eq. (17) equal its zero-phase specialization in Eq. (18)? Equivalently, does the following equality always hold?\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)\n= S_1(\\theta_\\alpha,\\theta_\\beta,0,0).\n$$",
+      "title": "Geiger–Kedem Conjecture 1 on Phase Independence of Spin-1 Spin Entropy"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原文的极化角密度和四个参数范围，明确断言自旋 1 的自旋熵恒等于相对相位均为零时的值。",
+      "credit": "Davi Geiger 与 Zvi M. Kedem 在命题 2 给出自旋熵公式，在猜想 1 提出相位无关性。形式化否证归于固定提交中的 TrureTuring 声明。",
+      "motivation": "沿固定轴测量得到的自旋概率决定香农熵项。猜想询问这些概率能否决定自旋 1 纯态的全部自旋熵。",
+      "statement": "取式（15）的自旋 $1$ 纯态并略去共同相位 $e^{i\\varphi_y}$。在按 $m=1,0,-1$ 排列的 $S_z$ 本征基中，三个振幅分别为 $\\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i\\varphi_x}$、$\\cos\\theta_\\alpha$ 和 $\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i\\varphi_z}$。命题 2 的极化角密度为\n\n$$\n\\rho_1(\\phi)=\\frac{1}{2\\pi}\\left|\n   \\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i(\\varphi_x+2\\phi)}\n   +\\cos\\theta_\\alpha\\,e^{i\\phi}\n   +\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i(\\varphi_z-2\\phi)}\n\\right|^2.\n$$\n\n令 $H(p)=-p\\ln p-(1-p)\\ln(1-p)$，则式（17）的自旋熵为\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$\n\n对任意 $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ 和任意 $\\varphi_x,\\varphi_z\\in[0,2\\pi)$，式（17）是否都等于式（18）的零相位取值？也就是问下式是否恒成立。\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)\n= S_1(\\theta_\\alpha,\\theta_\\beta,0,0).\n$$",
+      "title": "Geiger–Kedem 猜想 1：自旋 1 的自旋熵与相对相位无关"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-201931-38D7-GeigerKedemSpinOneEntropyPhaseDependence",
+  "review_scope": {
+    "boundary_cases": "Both polar-angle endpoints and phase zero are included. Phase 2π is excluded from the state parameter ranges. The natural-log entropy product extends continuously at zero.",
+    "correspondence": {
+      "conclusion": "For all admissible parameters, the target compares spinEntropy with its value at the same polar angles and the two phases set to zero.",
+      "correspondence": "The phase-free density on page 21 gives exactly the right-hand specialization. The frozen Lean definitions and four hypotheses preserve the density, entropy and universal equality.",
+      "definitions": "The state coefficients and Proposition 2 density yield the natural-log integral and two binary-entropy terms in Eq. (17).",
+      "hypotheses": "Each polar angle belongs to [0, π/2] and each relative phase to [0, 2π). The common phase cancels in the two probability distributions.",
+      "reviewer": "site-review-DoXZ8MOByV2nd27fkLHu05F2L556-7rr2Op9LVjPK5w",
+      "scope": "The source review covers the pure spin-1 instance stated with Eqs. (15), (17) and (18). The separate conjecture on ordering by the fixed-axis term appears on pages 8–9.",
+      "source_statement": "The spin-1 instance of Conjecture 1 asserts that Eq. (17) for state (15) simplifies to the zero-relative-phase expression in Eq. (18)."
+    },
+    "dependencies": "The target uses Mathlib complex exponentials, squared norm, real logarithm, interval integral and binary entropy. The fixed refutation imports the same mathematical definitions under upstream names.",
+    "domains": "All parameters are real. The angular integral runs from 0 to 2π with the state parameters fixed, and the discrete term uses the given Sz eigenbasis.",
+    "nonvacuity": "The four intervals contain zero, and the fixed counterexample instantiates all four membership hypotheses with two admissible angles and phases (0,π).",
+    "preparer": "site-publication-6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
+    "reviewer": "site-review-DoXZ8MOByV2nd27fkLHu05F2L556-7rr2Op9LVjPK5w",
+    "source_sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345",
+    "target_digest": "23e678fbed6f479a2974256750bbd3fad2cf9ba4e1276fccabd8917bc92d0719"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Davi Geiger",
+      "Zvi M. Kedem"
+    ],
+    "locator": "arXiv:2111.11605v3. Spin-Entropy for One Particle, “Spin 1,” Conjecture 1 and Eq. (18), p. 20. The spin-1 state and its parameter ranges are in Eq. (15), p. 19. Proposition 2 and its density are on pp. 19–20. The density in Eq. (18) is displayed on p. 21.",
+    "path": "README.md",
+    "prior_credit": "Davi Geiger and Zvi M. Kedem derive the spin-1 entropy formula in Proposition 2 and pose its phase independence in Conjecture 1. TrureTuring supplies a formal refutation of the spin-1 equality in D5.S3.Entropy.GeigerKedemSpinEntropyPhaseRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
+    "sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345"
+  },
+  "source_digest": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345",
+  "sources": {
+    "README.md": {
+      "sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nnoncomputable def GeigerKedemSpinOne.density\n    (thetaAlpha thetaBeta phaseX phaseZ phi : ℝ) : ℝ :=\n  Complex.normSq\n    (((Real.sin thetaAlpha * Real.cos thetaBeta : ℝ) : ℂ) *\n        Complex.exp\n          (((phaseX + 2 * phi : ℝ) : ℂ) * Complex.I) +\n      (Real.cos thetaAlpha : ℂ) *\n        Complex.exp ((phi : ℂ) * Complex.I) +\n      ((Real.sin thetaAlpha * Real.sin thetaBeta : ℝ) : ℂ) *\n        Complex.exp\n          (((phaseZ - 2 * phi : ℝ) : ℂ) * Complex.I)) /\n    (2 * Real.pi)\n\nnoncomputable def GeigerKedemSpinOne.spinEntropy\n    (thetaAlpha thetaBeta phaseX phaseZ : ℝ) : ℝ :=\n  -(∫ phi in (0 : ℝ)..(2 * Real.pi),\n      GeigerKedemSpinOne.density thetaAlpha thetaBeta phaseX phaseZ phi *\n        Real.log\n          (GeigerKedemSpinOne.density thetaAlpha thetaBeta phaseX phaseZ phi)) +\n    Real.binEntropy (Real.cos thetaAlpha ^ 2) +\n    Real.sin thetaAlpha ^ 2 *\n      Real.binEntropy (Real.cos thetaBeta ^ 2)\n\n/-- Conjecture 1 for spin 1, comparing equations (17) and (18). -/\ndef wishpool_target_prop : Prop :=\n  ∀ thetaAlpha thetaBeta phaseX phaseZ : ℝ,\n    thetaAlpha ∈ Set.Icc 0 (Real.pi / 2) →\n    thetaBeta ∈ Set.Icc 0 (Real.pi / 2) →\n    phaseX ∈ Set.Ico 0 (2 * Real.pi) →\n    phaseZ ∈ Set.Ico 0 (2 * Real.pi) →\n    GeigerKedemSpinOne.spinEntropy thetaAlpha thetaBeta phaseX phaseZ =\n      GeigerKedemSpinOne.spinEntropy thetaAlpha thetaBeta 0 0\n",
+    "state": "preparing",
+    "target_digest": "23e678fbed6f479a2974256750bbd3fad2cf9ba4e1276fccabd8917bc92d0719"
+  },
+  "target_id": "proposition"
+}
