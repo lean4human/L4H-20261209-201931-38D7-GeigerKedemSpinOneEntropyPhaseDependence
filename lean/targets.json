@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-201931-38D7-GeigerKedemSpinOneEntropyPhaseDependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the pure spin-$1$ state in Eq. (15), suppress the common phase $e^{i\\varphi_y}$. In the $S_z$ eigenbasis ordered by $m=1,0,-1$, the amplitudes are $\\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i\\varphi_x}$, $\\cos\\theta_\\alpha$, and $\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i\\varphi_z}$. The polarization-angle density in Proposition 2 is\n\n$$\n\\rho_1(\\phi)=\\frac{1}{2\\pi}\\left|\n   \\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i(\\varphi_x+2\\phi)}\n   +\\cos\\theta_\\alpha\\,e^{i\\phi}\n   +\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i(\\varphi_z-2\\phi)}\n\\right|^2.\n$$\n\nWith $H(p)=-p\\ln p-(1-p)\\ln(1-p)$, the spin entropy in Eq. (17) is\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$\n\nFor every $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ and every $\\varphi_x,\\varphi_z\\in[0,2\\pi)$, does Eq. (17) equal its zero-phase specialization in Eq. (18)? Equivalently, does the following equality always hold?\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)\n= S_1(\\theta_\\alpha,\\theta_\\beta,0,0).\n$$",
+          "title": "Geiger–Kedem Conjecture 1 on Phase Independence of Spin-1 Spin Entropy",
+          "value": "The conjecture tests whether the probabilities of spin measurements along the fixed axis suffice to determine the full spin entropy of a spin-1 pure state."
+        },
+        "zh": {
+          "statement": "取式（15）的自旋 $1$ 纯态并略去共同相位 $e^{i\\varphi_y}$。在按 $m=1,0,-1$ 排列的 $S_z$ 本征基中，三个振幅分别为 $\\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i\\varphi_x}$、$\\cos\\theta_\\alpha$ 和 $\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i\\varphi_z}$。命题 2 的极化角密度为\n\n$$\n\\rho_1(\\phi)=\\frac{1}{2\\pi}\\left|\n   \\sin\\theta_\\alpha\\cos\\theta_\\beta\\,e^{i(\\varphi_x+2\\phi)}\n   +\\cos\\theta_\\alpha\\,e^{i\\phi}\n   +\\sin\\theta_\\alpha\\sin\\theta_\\beta\\,e^{i(\\varphi_z-2\\phi)}\n\\right|^2.\n$$\n\n令 $H(p)=-p\\ln p-(1-p)\\ln(1-p)$，则式（17）的自旋熵为\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)=\n-\\int_0^{2\\pi}\\rho_1(\\phi)\\ln\\rho_1(\\phi)\\,d\\phi\n+H(\\cos^2\\theta_\\alpha)+\\sin^2\\theta_\\alpha\\,H(\\cos^2\\theta_\\beta).\n$$\n\n对任意 $\\theta_\\alpha,\\theta_\\beta\\in[0,\\pi/2]$ 和任意 $\\varphi_x,\\varphi_z\\in[0,2\\pi)$，式（17）是否都等于式（18）的零相位取值？也就是问下式是否恒成立。\n\n$$\nS_1(\\theta_\\alpha,\\theta_\\beta,\\varphi_x,\\varphi_z)\n= S_1(\\theta_\\alpha,\\theta_\\beta,0,0).\n$$",
+          "title": "Geiger–Kedem 猜想 1：自旋 1 的自旋熵与相对相位无关",
+          "value": "该猜想检验沿固定轴测量自旋所得的概率是否足以确定自旋 1 纯态的全部自旋熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Davi Geiger",
+          "Zvi M. Kedem"
+        ],
+        "locator": "arXiv:2111.11605v3. Spin-Entropy for One Particle, “Spin 1,” Conjecture 1 and Eq. (18), p. 20. The spin-1 state and its parameter ranges are in Eq. (15), p. 19. Proposition 2 and its density are on pp. 19–20. The density in Eq. (18) is displayed on p. 21.",
+        "path": "README.md",
+        "prior_credit": "Davi Geiger and Zvi M. Kedem derive the spin-1 entropy formula in Proposition 2 and pose its phase independence in Conjecture 1. TrureTuring supplies a formal refutation of the spin-1 equality in D5.S3.Entropy.GeigerKedemSpinEntropyPhaseRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
+        "sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345"
+      },
+      "state": "preparing",
+      "target_digest": "23e678fbed6f479a2974256750bbd3fad2cf9ba4e1276fccabd8917bc92d0719"
+    }
+  }
 }
