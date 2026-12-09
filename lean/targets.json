@@ -24,6 +24,30 @@
           "value": "该猜想检验沿固定轴测量自旋所得的概率是否足以确定自旋 1 纯态的全部自旋熵。"
         }
       },
+      "review": {
+        "boundary_cases": "Both polar-angle endpoints and phase zero are included. Phase 2π is excluded from the state parameter ranges. The natural-log entropy product extends continuously at zero.",
+        "correspondence": {
+          "conclusion": "For all admissible parameters, the target compares spinEntropy with its value at the same polar angles and the two phases set to zero.",
+          "correspondence": "The phase-free density on page 21 gives exactly the right-hand specialization. The frozen Lean definitions and four hypotheses preserve the density, entropy and universal equality.",
+          "definitions": "The state coefficients and Proposition 2 density yield the natural-log integral and two binary-entropy terms in Eq. (17).",
+          "hypotheses": "Each polar angle belongs to [0, π/2] and each relative phase to [0, 2π). The common phase cancels in the two probability distributions.",
+          "reviewer": "site-review-DoXZ8MOByV2nd27fkLHu05F2L556-7rr2Op9LVjPK5w",
+          "scope": "The source review covers the pure spin-1 instance stated with Eqs. (15), (17) and (18). The separate conjecture on ordering by the fixed-axis term appears on pages 8–9.",
+          "source_statement": "The spin-1 instance of Conjecture 1 asserts that Eq. (17) for state (15) simplifies to the zero-relative-phase expression in Eq. (18)."
+        },
+        "dependencies": "The target uses Mathlib complex exponentials, squared norm, real logarithm, interval integral and binary entropy. The fixed refutation imports the same mathematical definitions under upstream names.",
+        "domains": "All parameters are real. The angular integral runs from 0 to 2π with the state parameters fixed, and the discrete term uses the given Sz eigenbasis.",
+        "evidence": {
+          "audit_sha256": "ca77b3a8dc49847220169548c84a480596e8335c4c4777290a42c2c6e5f0a8e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96f166279fee51c98d12d8faa1e753be79f8be33c76b88d614e822474b6eb09a"
+        },
+        "nonvacuity": "The four intervals contain zero, and the fixed counterexample instantiates all four membership hypotheses with two admissible angles and phases (0,π).",
+        "preparer": "site-publication-6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
+        "reviewer": "site-review-DoXZ8MOByV2nd27fkLHu05F2L556-7rr2Op9LVjPK5w",
+        "source_sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345",
+        "target_digest": "23e678fbed6f479a2974256750bbd3fad2cf9ba4e1276fccabd8917bc92d0719"
+      },
       "source": {
         "authors": [
           "Davi Geiger",
@@ -35,7 +59,7 @@
         "revision": "6b4b4cfa3aa96fb3ab58c0a2a17e0699251e1d19",
         "sha256": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23e678fbed6f479a2974256750bbd3fad2cf9ba4e1276fccabd8917bc92d0719"
     }
   }
