@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor 2π is positive throughout the domain. At the angle endpoints the same formula remains defined, including when one or two of the amplitudes vanish.",
+      "clause": "state_and_density",
+      "conclusion": "Complex.normSq of the sum divided by 2π matches the modulus-square expression in Proposition 2. The amplitude already incorporates the source basis and its three distinct frequencies.",
+      "definitions": "The ordered m=1,0,−1 coefficients are sin(θα)cos(θβ), cos(θα), and sin(θα)sin(θβ). Proposition 2 uses the respective exponent arguments φx+2φ, φ, and φz−2φ.",
+      "dependencies": "The density definition supplies the integrand in the entropy clause. Complex.exp, Complex.I and Complex.normSq express the three phased summands and their squared modulus directly.",
+      "hypotheses": "The Sz basis is fixed. The common factor exp(iφy) has modulus one, so it drops out of the squared moduli in the fixed-axis probabilities and the polarization density.",
+      "nonvacuity": "At θα=0 all but the middle amplitude vanish and its complex exponential has modulus one, giving the uniform density 1/(2π) on the polarization circle.",
+      "quantifiers": "Equation (15) describes a pure spin-1 state and Eq. (16) supplies its polarization amplitude. The density accepts a real polarization angle along with the four state parameters.",
+      "scope_and_credit": "Equations (15) and (16) and the density in Proposition 2 are due to Geiger and Kedem and pertain here to one pure spin-1 state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen convention 0 ln 0 = 0 is realized by multiplication by the zero density. The product extends continuously to zero and the integral uses the stated endpoints.",
+      "clause": "polarization_entropy",
+      "conclusion": "The integral in Target.lean gives the first term of Eq. (17) on the full polarization circle. Both sides of the conjecture use this same functional.",
+      "definitions": "The differential contribution in Eqs. (4) and (17) is the negative integral of ρ₁(φ) ln ρ₁(φ). In Lean this is the interval integral with Real.log and an outer minus sign.",
+      "dependencies": "The integral uses the preceding density definition and Mathlib real logarithm and interval integral. The fixed declaration uses the same integrand for its entropy comparison.",
+      "hypotheses": "The angular density is the nonnegative norm-square expression from Proposition 2. The angular integration variable is independent of the two relative phases held fixed during integration.",
+      "nonvacuity": "The density is continuous in the angular variable, and the product with its log extends continuously through zeros. The fixed upstream file records interval integrability on the bounded interval.",
+      "quantifiers": "The entropy is a real function of the two polar angles and the two relative phases. The polarization angle φ is bound by the integral from 0 to 2π.",
+      "scope_and_credit": "Geiger and Kedem give the differential term in Eq. (4) and specialize it to spin 1 in Eq. (17). The frozen reading specifies the zero-log convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary entropy vanishes at input 0 and input 1 using 0 ln 0 = 0. If sin²(θα) vanishes, the weighted second term vanishes as well.",
+      "clause": "fixed_axis_entropy",
+      "conclusion": "The two terms and the sin²(θα) coefficient agree with Eq. (17) and the definition of Sᶜ on page 20. They contribute the same amount at arbitrary and zero relative phases.",
+      "definitions": "The probabilities are sin²(θα)cos²(θβ), cos²(θα), and sin²(θα)sin²(θβ). Grouping the outer two outcomes gives H(cos²(θα)) plus sin²(θα) times H(cos²(θβ)).",
+      "dependencies": "Mathlib Real.binEntropy is the natural-log binary entropy. The pinned source cites Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub for its expansion.",
+      "hypotheses": "The probabilities are squares of the three amplitudes in the fixed Sz basis. They are nonnegative and their sum is one by the sine and cosine identity.",
+      "nonvacuity": "For instance θα=π/4 gives weight one half on the second binary-entropy term. The angle domain permits both this value and the endpoints.",
+      "quantifiers": "For each pair of admissible angles the fixed-axis Shannon contribution uses the same three probabilities for every pair of relative phases.",
+      "scope_and_credit": "The fixed-axis Shannon expression is from Geiger and Kedem’s Eq. (17). Combining it with the differential term gives their stated spin entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polar-angle upper endpoints π/2 are admitted and the phase upper endpoints 2π are excluded. Zero belongs to each of the four intervals.",
+      "clause": "universal_parameter_ranges",
+      "conclusion": "Every choice in the product of the four source intervals is covered by the equality. The two polar angles and two relative phases vary independently.",
+      "definitions": "Set.Icc 0 (Real.pi / 2) denotes the closed interval for each polar angle. Set.Ico 0 (2 * Real.pi) denotes the half-open interval for each relative phase.",
+      "dependencies": "The target parameter order agrees with the density and entropy definitions. The pinned claim uses the same four membership implications and parameter order.",
+      "hypotheses": "The ranges are those written immediately after Eq. (15). The common phase from that equation has already disappeared from the probabilities and density.",
+      "nonvacuity": "All four parameters may be zero. The pinned counterexample also instantiates the angle memberships and uses φx=0 and φz=π within their allowed phase ranges.",
+      "quantifiers": "The frozen question uses “For every” twice. Lean universally binds four reals and requires membership in the stated interval for each variable.",
+      "scope_and_credit": "The ranges belong to Geiger and Kedem’s Eq. (15). Their use here applies the conjecture to the pure spin-1 states parameterized by that equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At left-side phases (0,0) the equality is reflexive, and the source polar-angle endpoints remain in scope for other admissible phase choices.",
+      "clause": "zero_phase_equality",
+      "conclusion": "The equality asserts that Eq. (17) takes the value proposed in Eq. (18). The pinned result proves the negation of this universal equality.",
+      "definitions": "Specializing the three exponents in Proposition 2 to φx=φz=0 gives the density on page 21. The two fixed-axis terms are already independent of the phases.",
+      "dependencies": "Both sides use the frozen spinEntropy definition. The fixed upstream claim has the same body after the local declaration names are replaced.",
+      "hypotheses": "The left side uses all source-admissible relative phases. The right side is evaluated at the same polar angles and at the admissible phase pair (0,0).",
+      "nonvacuity": "The pinned result applies the universal equality at valid angles and phases (0,π), where its recorded entropy gap of 1/891 contradicts equality.",
+      "quantifiers": "The four universals and four interval hypotheses govern the equality. For each left-side phase pair the right side keeps both angles and fixes both phases at zero.",
+      "scope_and_credit": "Geiger and Kedem propose the equality in Conjecture 1. The formal negation belongs to the pinned TrureTuring result. The ordering conjecture on pages 8–9 has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96f166279fee51c98d12d8faa1e753be79f8be33c76b88d614e822474b6eb09a",
+  "repository": "lean4human/L4H-20261209-201931-38D7-GeigerKedemSpinOneEntropyPhaseDependence",
+  "reviewer_operation": "site-review-DoXZ8MOByV2nd27fkLHu05F2L556-7rr2Op9LVjPK5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (4) fixes the entropy decomposition. Equations (15)–(17) and Proposition 2 fix the state, domains, density and entropy. Conjecture 1, Eq. (18), and its page 21 density fix the universal equality with the two phases set to zero. The frozen README and Target cover these clauses in full for spin 1. The independent ranking conjecture on pages 8–9 is a separate source coordinate.",
+  "source_digest": "b58e6893624af3f03727a6b3b354826a834b77b1ab8ce8f465a6d79fe5ccc345",
+  "target_id": "proposition"
+}
